@@ -10,3 +10,19 @@ correct: 0
 explanation: "A rolling restart keeps the application available throughout."
 -->
 ```
+
+Several right answers? Make `correct` a **list** — the learner gets checkboxes and
+"Select all that apply", and must tick all of them and nothing else:
+
+```markdown
+<!-- LAB_QUESTION
+type: multiple-choice
+question: "Which of these does Grail store?"
+options:
+  - "Logs"
+  - "Spans"
+  - "Container images"
+correct: [0, 1]
+explanation: "Grail stores observability data — logs, spans, metrics, events — not artifacts."
+-->
+```

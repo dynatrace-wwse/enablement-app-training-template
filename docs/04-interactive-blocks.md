@@ -131,6 +131,14 @@ The cluster name *ends with* the session id, so `==` never matches. DQL accepts 
 
 2 to 6 `options`; `correct` is the 0-based index. Double-check it — a wrong index strands the learner.
 
+For a question with **several right answers**, write `correct` as a list, e.g. `correct: [0, 2]`:
+the learner sees checkboxes and "Select all that apply", and passes only by ticking all of the
+listed options and none of the others. Ticking some of them, and nothing wrong, shows
+*Partially correct — N of M* and scores like a wrong answer. Every index must name an option,
+with no repeats; the editor's **Validate** and the import both refuse a list that breaks this.
+Needs an Enablement App newer than 1.0.442 — an older app drops a list-`correct` question on import,
+with a warning.
+
 <!-- LAB_QUESTION
 type: multiple-choice
 question: "Where does a shell-verification command run?"
