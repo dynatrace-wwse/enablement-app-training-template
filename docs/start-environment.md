@@ -31,6 +31,9 @@ Once it runs, the action row carries its controls:
 | **Registered apps** | every app your automation exposed (`registerApp`), each with **Open App** in a new window |
 | **Variables** | every template variable the editor knows, with its value — `DT_SESSION_ID`, `DT_TENANT`, `JOB_ID`, … — the same ones your DQL checks use |
 
+!!! tip "Prefer your own VS Code?"
+    While the environment runs, press **Ctrl+Alt+Shift+V** (Mac: **Control+Option+Shift+V**, `⌃⌥⇧V`) or click **Open in VS Code** in the top bar to open it in desktop VS Code. Learners have the same shortcut in a running lab. When it works, and what to install: [Open your environment in desktop VS Code](https://dynatrace-wwse.github.io/codespaces-framework/enablement-app/#open-your-environment-in-desktop-vs-code).
+
 !!! tip "Allow pop-ups"
     The terminal and the apps open in their own windows. If nothing opens, allow pop-ups for your Dynatrace tenant.
 
