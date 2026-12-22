@@ -7,6 +7,7 @@ The editor's equivalents, for orientation:
 | Outside the app | In the editor |
 |---|---|
 | a terminal in VS Code or the Codespace | **Open terminal** (Workspace tab) and the [Command center](command-center.md) |
+| desktop VS Code | **Open in VS Code**, or **Ctrl+Alt+Shift+V** (Mac `⌃⌥⇧V`), while your environment runs ([how](start-environment.md#the-workspace-tab)) |
 | `.devcontainer/.env` / Codespaces secrets with your tokens | minted for you from `dt-tokens.yaml` when you press **Start environment** |
 | `checkX; echo "exit=$?"` by hand | **Test step**, **Run test**, **Run validation** ([04](write-and-test.md)) |
 | `deleteCluster && startCluster`, re-run `post-create.sh` | **Recreate container**, **Recreate from branch** ([05](recreate-environment.md)) |
