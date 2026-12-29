@@ -519,18 +519,18 @@
 <hr />
 <h2 id="what-happens-on-merge">What happens on merge<a class="headerlink" href="#what-happens-on-merge" title="Permanent link">#</a></h2>
 <p><code>main</code> is protected: every change reaches it through a pull request. On the pull request the repository's <strong>integration test</strong> runs <code>.devcontainer/test/integration.sh</code> — it builds the environment and asserts what <code>post-create.sh</code> must have built (<code>assertRunningPod</code>, <code>assertRunningApp</code>, … from the framework's <code>test_functions.sh</code>; see the <a href="../outside-the-app/#branch-pr-and-the-integration-test-from-the-command-line">appendix</a>). Merging to <code>main</code> publishes the GitHub Pages site automatically (<code>.github/workflows/deploy-ghpages.yaml</code>).</p>
-<p>A training that is not in the app yet is brought in with <strong>Import Lab</strong> — <code>owner/repo</code>, the GitHub URL or the GitHub Pages URL; the app reads <code>main</code>. (Private repos import through the catalog's content service; a hand import of a private repo needs a GitHub token.)</p>
+<p>A training that is not in the app yet is brought in with <strong>Import lab</strong> — <code>owner/repo</code>, the GitHub URL or the GitHub Pages URL; the app reads <code>main</code>. (Private repos import through the catalog's content service; a hand import of a private repo needs a GitHub token.)</p>
 <h2 id="after-every-publish-refresh-the-app-and-verify">After every publish: refresh the app and verify<a class="headerlink" href="#after-every-publish-refresh-the-app-and-verify" title="Permanent link">#</a></h2>
 <p><strong>After publishing, open the Enablement App workspace, refresh the application, and verify that the documentation reflects the latest changes.</strong> A merge to <code>main</code> updates GitHub Pages, but a training that is already in the app keeps the content it was imported with until it is refreshed. The app imports the raw Markdown at a commit, not the Pages site.</p>
 <ol>
 <li>Open the <strong>Dynatrace Enablement</strong> app in your tenant and go to <strong>Administration</strong> (the gear icon in the header).</li>
-<li>Refresh the training:<ul>
+<li>Refresh the training. For one training, press <strong>Update</strong> in its row. Or:<ul>
 <li><strong>Delivered by the catalog</strong> (a dynatrace-wwse repo in <code>repos.yaml</code>): press <strong>Refresh content</strong>. It re-imports every training whose commit changed and skips the rest. Orbital sees a new commit within about a minute of the merge; if the summary says your repo was skipped as unchanged, wait a minute and press it again.</li>
 <li><strong>Imported by hand</strong>: under <strong>Import your own lab</strong>, enter the same repository URL and press <strong>Import lab</strong>. The existing training is updated in place. If <code>main</code> has not moved since the last import, the import is skipped as unchanged.</li>
 <li><strong>Force re-import</strong> re-imports every catalog training, changed or not. Use it only if a refresh did not pick up a change you can see on <code>main</code>.</li>
 </ul>
 </li>
-<li>Open the training from the <strong>Catalog</strong> and go to the step you changed.</li>
+<li>Open the training from <strong>Trainings</strong> and go to the step you changed.</li>
 <li>Confirm that the step shows the new content: the text, the checks, the solution and, on the last page, the assessment. If it still shows the old version, check that the merge landed on <code>main</code>, then refresh again.</li>
 </ol>
 <p>Also check that the <strong>deploy mkdocs to github pages</strong> workflow run for the merge is green and that the published site shows the change. That site is what learners see outside the app.</p>
@@ -543,6 +543,7 @@
 </ul>
 <p>Then decide how customers get it: <strong>self-service</strong>, a <strong>workshop series</strong>, or both.</p>
 <h2 id="before-you-ask-for-review">Before you ask for review<a class="headerlink" href="#before-you-ask-for-review" title="Permanent link">#</a></h2>
+<p>In the editor, <strong>Insert → Checklist</strong> adds a review item to a page. Learners never see it. An open <em>Human review</em> or <em>Before submit</em> item blocks <strong>Create PR</strong>.</p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every step has a check (shell, DQL or quiz)</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every step that changes the environment has a <code>LAB_SOLUTION</code> whose <code>verify</code> proves it; every other step has <code>LAB_NO_SOLUTION</code></li>

@@ -545,7 +545,7 @@
 <p>Three pieces work together: <strong>your repo</strong> (the content and the automation), the <strong>Dynatrace Enablement app</strong> (in the learner's tenant — the UI, the checks, the token minting) and <strong>Orbital</strong> (the server that runs one container per learner). This page follows a training from import to the last check.</p>
 <hr />
 <h2 id="1-import-the-app-reads-your-repo-not-a-website">1. Import — the app reads your repo, not a website<a class="headerlink" href="#1-import-the-app-reads-your-repo-not-a-website" title="Permanent link">#</a></h2>
-<p>When a training is imported (<strong>Import Lab</strong>, or automatically for the dynatrace-wwse catalog), the app reads the <strong>raw Markdown from the GitHub repo</strong> — not the rendered GitHub Pages site:</p>
+<p>When a training is imported (<strong>Import lab</strong>, or automatically for the dynatrace-wwse catalog), the app reads the <strong>raw Markdown from the GitHub repo</strong> — not the rendered GitHub Pages site:</p>
 <table>
 <thead>
 <tr>
@@ -584,7 +584,7 @@
 <h2 id="2-start-tokens-first-then-the-container">2. Start — tokens first, then the container<a class="headerlink" href="#2-start-tokens-first-then-the-container" title="Permanent link">#</a></h2>
 <p>When a learner clicks <strong>Start</strong> on a hands-on training:</p>
 <ol>
-<li><strong>The app mints tokens in the learner's tenant.</strong> It asks Orbital which tokens this training needs — read from the repo's <a href="../02-automation/#tokens-dt-tokensyaml"><code>.devcontainer/yaml/dt-tokens.yaml</code></a>, falling back to the framework default — and mints exactly those, scoped and valid for 4 hours. Nobody pastes a token.</li>
+<li><strong>The app mints tokens in the learner's tenant.</strong> It asks Orbital which tokens this training needs — read from the repo's <a href="../02-automation/#tokens-dt-tokensyaml"><code>.devcontainer/yaml/dt-tokens.yaml</code></a>, falling back to the framework default — and mints exactly those, scoped and valid for as long as the lab can run. Nobody pastes a token.</li>
 <li><strong>Orbital starts a container</strong> from the framework image (<code>shinojosa/dt-enablement</code>) under <strong>Sysbox</strong>, so Docker and a k3d cluster run inside it unprivileged.</li>
 <li>
 <p><strong>Orbital writes <code>.devcontainer/.env</code></strong> before anything runs:</p>
@@ -680,7 +680,7 @@
 <p>The same training, unchanged, is delivered two ways:</p>
 <ul>
 <li><strong>Self-service</strong> — any learner in any tenant with the app opens it from the catalog.</li>
-<li><strong>Workshop</strong> — a trainer creates a workshop: a roster (one email per line) or a <strong>join code</strong>, two gates (<strong>Open room</strong> unlocks chat and the board; <strong>Start</strong> unlocks environments and steps), a <strong>live board</strong> with each learner's progress, <strong>chat, raise-hand</strong> and direct messages, and the <strong>Workshop Pad</strong> (welcome notes, solutions, Q&amp;A — exportable when the workshop ends). Learners join <strong>across tenants</strong>; the trainer team can have up to 5 trainers.</li>
+<li><strong>Workshop</strong> — a trainer creates a workshop: a roster (one email per line) or a <strong>join code</strong>, two gates (<strong>Open Classroom</strong> unlocks the welcome text and chat; <strong>Start workshop</strong> unlocks the steps and builds missing labs), a <strong>live board</strong> with each learner's progress, <strong>chat, raise-hand</strong> and direct messages, and the <strong>Virtual Classroom</strong> (welcome text, Q&amp;A and chat). Learners join <strong>across tenants</strong>; the trainer team can have up to 5 trainers.</li>
 </ul>
 <h2 id="codespaces-vs-orbital-same-container-different-host">Codespaces vs. Orbital — same container, different host<a class="headerlink" href="#codespaces-vs-orbital-same-container-different-host" title="Permanent link">#</a></h2>
 <table>

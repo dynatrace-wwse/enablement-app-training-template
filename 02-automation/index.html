@@ -506,6 +506,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#training-variables-values-a-person-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      Training variables: values a person sets
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-dynakube-defaults-and-your-override" class="md-nav__link">
     <span class="md-ellipsis">
       The DynaKube: defaults and your override
@@ -604,7 +613,7 @@
 </tr>
 <tr>
 <td><code>deployDynatrace [mode]</code></td>
-<td>generates the DynaKube from the <a href="#the-dynakube-defaults-and-your-override">config</a> and applies it; waits for the ActiveGate. No mode = the configured <code>mode:</code> (<strong><code>apponly</code></strong>) — from the framework release after 1.11.1; 1.11.1 and earlier default to <code>cloudnative</code>, so pass the mode or use <code>deployApplicationMonitoring</code></td>
+<td>generates the DynaKube from the <a href="#the-dynakube-defaults-and-your-override">config</a> and applies it; waits for the ActiveGate. No mode = the configured <code>mode:</code> (<strong><code>apponly</code></strong>)</td>
 </tr>
 <tr>
 <td><code>deployApplicationMonitoring</code></td>
@@ -715,7 +724,7 @@
 <p>Framework docs: <a href="https://dynatrace-wwse.github.io/codespaces-framework/framework/#custom-functions-my_functionssh">Custom functions (<code>my_functions.sh</code>)</a></p>
 <hr />
 <h2 id="tokens-dt-tokensyaml">Tokens: <code>dt-tokens.yaml</code><a class="headerlink" href="#tokens-dt-tokensyaml" title="Permanent link">#</a></h2>
-<p>In the app, <strong>nobody pastes a token.</strong> Before the container starts, the app mints the training's tokens <strong>in the learner's own tenant</strong> — scoped, named per learner, and valid for 4 hours — and Orbital writes each one into <code>.devcontainer/.env</code> under the variable name you chose. <code>post-create.sh</code> and your functions simply read <code>$DT_OPERATOR_TOKEN</code>, <code>$DT_INGEST_TOKEN</code>, or whatever you declared.</p>
+<p>In the app, <strong>nobody pastes a token.</strong> Before the container starts, the app mints the training's tokens <strong>in the learner's own tenant</strong> — scoped, named per learner, and valid for as long as the lab can run — and Orbital writes each one into <code>.devcontainer/.env</code> under the variable name you chose. <code>post-create.sh</code> and your functions simply read <code>$DT_OPERATOR_TOKEN</code>, <code>$DT_INGEST_TOKEN</code>, or whatever you declared.</p>
 <p><strong>Where the list comes from:</strong></p>
 <ol>
 <li>your repo's <strong><code>.devcontainer/yaml/dt-tokens.yaml</code></strong>, if it exists — otherwise</li>
@@ -809,6 +818,9 @@
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nv">DT_INGEST_TOKEN</span><span class="o">=</span>dt0c01.YYYY...
 </span></code></pre></div>
 <p>Framework docs: <a href="https://dynatrace-wwse.github.io/codespaces-framework/instantiation-types/#secrets-environment">Secrets &amp; environment</a></p>
+<hr />
+<h2 id="training-variables-values-a-person-sets">Training variables: values a person sets<a class="headerlink" href="#training-variables-values-a-person-sets" title="Permanent link">#</a></h2>
+<p>Some trainings need a value that nobody can mint, such as a room password or the address of a workshop service. Declare it in the same <code>dt-tokens.yaml</code>, under <code>variables:</code>. A person then sets the value, for all deliveries or for one workshop. Never write such a value into the repository. Fields and rules: <a href="https://dynatrace-wwse.github.io/codespaces-framework/dynatrace-integration/#training-variables-values-a-person-assigns-never-minted">Training variables</a>.</p>
 <hr />
 <h2 id="the-dynakube-defaults-and-your-override">The DynaKube: defaults and your override<a class="headerlink" href="#the-dynakube-defaults-and-your-override" title="Permanent link">#</a></h2>
 <p>There is no DynaKube manifest to maintain. <code>deployDynatrace</code> (and <code>generateDynakube</code>) <strong>generate</strong> it at run time into <code>.devcontainer/yaml/gen/dynakube.yaml</code>, from two flat YAML files:</p>

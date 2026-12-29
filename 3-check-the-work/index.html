@@ -389,6 +389,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-learners-share-a-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      When learners share a tenant
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ask-a-question" class="md-nav__link">
     <span class="md-ellipsis">
       Ask a question
@@ -559,6 +568,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-learners-share-a-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      When learners share a tenant
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ask-a-question" class="md-nav__link">
     <span class="md-ellipsis">
       Ask a question
@@ -676,6 +694,13 @@ explanation: "The query ran in your tenant and returned at least one bucket."
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>| limit 1
 </span></code></pre></div>
 <p>Data needs a minute or two to arrive. Say so in the hint.</p>
+<h2 id="when-learners-share-a-tenant">When learners share a tenant<a class="headerlink" href="#when-learners-share-a-tenant" title="Permanent link">#</a></h2>
+<p>A training that works for one person can fail for thirty in the same tenant. Two rules prevent that:</p>
+<ul>
+<li><strong>Put the session id in the name of everything a learner creates</strong> in Dynatrace, such as a dashboard. Otherwise learners overwrite each other's work. In shell commands the session id is <code>$DT_HOSTGROUP</code>.</li>
+<li><strong>Limit every DQL check</strong> to the session id and to a short time. Otherwise one learner passes with another learner's data.</li>
+</ul>
+<p>To create dashboards or settings for each learner, use <a href="https://dynatrace-wwse.github.io/codespaces-framework/dtctl-monaco/">Monaco</a>. It handles the names for you.</p>
 <h2 id="ask-a-question">Ask a question<a class="headerlink" href="#ask-a-question" title="Permanent link">#</a></h2>
 <!-- LAB_QUESTION
 type: multiple-choice
@@ -692,9 +717,9 @@ explanation: "Only a query in Grail shows that the data arrived, and the session
 <p>A solution lists the commands that complete the step. It is used in four places:</p>
 <ul>
 <li>In a workshop, trainers see it on the step. They can explain it, or press <strong>Run solution</strong> to apply it to their own lab.</li>
-<li>Learners see it when the trainer releases solutions, or when they are switched on for the tenant.</li>
+<li>In a workshop, learners see it when the trainer releases solutions. Learners working alone see it when solutions are switched on for the tenant.</li>
 <li>When a learner comes back later and starts a new lab, the solutions of the finished steps run again. The learner continues where they stopped.</li>
-<li>An automated test can go through the whole training.</li>
+<li>The nightly test uses it to go through the whole training (step 4).</li>
 </ul>
 <p>This step has one: it scales <code>todoapp</code>. A step where nothing changes says so instead, with <em>No solution</em> and a reason.</p>
 <p><img alt="What a trainer sees on this step: Show solution and Run solution" src="../img/solution-trainer.png" /></p>
