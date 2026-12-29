@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The master workshop on creating Dynatrace trainings — kinds of workshops (single and multi-tenant, shared infrastructure), post-create, dtctl and Monaco, sizing, DQL and shell checks, validations and delivery to any tenant.">
+        <meta name="description" content="Build a hands-on Dynatrace training and deliver it. Write a step, check it in the shell and in Grail, then run it as self-service or as a workshop.">
       
       
       
       
       
-        <link rel="next" href="00-getting-started/">
+        <link rel="next" href="1-tenants-and-labs/">
       
       
       <link rel="icon" href="assets/images/favicon.png">
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-to-create-trainings-the-master-workshop" class="md-skip">
+        <a href="#how-to-create-trainings" class="md-skip">
           Skip to content
         </a>
       
@@ -271,6 +271,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -299,6 +301,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -307,54 +311,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-to-create-trainings-the-master-workshop" class="md-nav__link">
+  <a href="#what-a-training-is" class="md-nav__link">
     <span class="md-ellipsis">
-      How to Create Trainings — the master workshop
+      What a training is
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#content-matters-most" class="md-nav__link">
+  <a href="#what-you-will-do" class="md-nav__link">
     <span class="md-ellipsis">
-      Content matters most
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-it-is-delivered" class="md-nav__link">
-    <span class="md-ellipsis">
-      How it is delivered
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#where-things-stand" class="md-nav__link">
-    <span class="md-ellipsis">
-      Where things stand
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-whole-picture-in-one-diagram" class="md-nav__link">
-    <span class="md-ellipsis">
-      The whole picture in one diagram
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#follow-the-menu-in-order" class="md-nav__link">
-    <span class="md-ellipsis">
-      Follow the menu in order
+      What you will do
     </span>
   </a>
   
@@ -375,11 +343,11 @@
   
   
     <li class="md-nav__item">
-      <a href="00-getting-started/" class="md-nav__link">
+      <a href="1-tenants-and-labs/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    00. Getting Started
+    1. Choose Tenants and Labs
   </span>
   
 
@@ -395,11 +363,11 @@
   
   
     <li class="md-nav__item">
-      <a href="open-a-training/" class="md-nav__link">
+      <a href="2-write-a-step/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    01. Open or Fork a Training
+    2. Write a Step
   </span>
   
 
@@ -415,11 +383,11 @@
   
   
     <li class="md-nav__item">
-      <a href="start-environment/" class="md-nav__link">
+      <a href="3-check-the-work/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    02. Start the Environment
+    3. Check the Work
   </span>
   
 
@@ -435,11 +403,11 @@
   
   
     <li class="md-nav__item">
-      <a href="command-center/" class="md-nav__link">
+      <a href="4-self-service/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    03. Command Center
+    4. Self-Service
   </span>
   
 
@@ -455,11 +423,11 @@
   
   
     <li class="md-nav__item">
-      <a href="write-and-test/" class="md-nav__link">
+      <a href="5-run-a-workshop/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    04. Write and Test Steps
+    5. Run a Workshop
   </span>
   
 
@@ -475,11 +443,11 @@
   
   
     <li class="md-nav__item">
-      <a href="recreate-environment/" class="md-nav__link">
+      <a href="6-follow-and-help/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    05. Recreate the Environment
+    6. Follow and Help Learners
   </span>
   
 
@@ -495,331 +463,11 @@
   
   
     <li class="md-nav__item">
-      <a href="commit-and-pr/" class="md-nav__link">
+      <a href="7-test-and-publish/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    06. Commit and Open a PR
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="test-as-learner/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    07. Test as a Learner
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m1-kinds-of-trainings/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    08. Kinds of Trainings and Workshops
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m2-environment/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    09. The Environment: post-create and Ingress
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m3-dtctl-monaco/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    10. dtctl and Monaco
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m4-shared-workshops/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    11. Shared Infrastructure Workshops
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m5-sizing/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    12. Sizing
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m6-dql-and-shell-blocks/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    13. DQL and Shell Blocks, Live
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m7-validations/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    14. Validations
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="m8-deliver-everywhere/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    15. Deliver It
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="01-how-it-works/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Reference: How It Works
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="02-automation/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Reference: Automate the Environment
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="03-lesson-anatomy/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Reference: Lesson Anatomy
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="04-interactive-blocks/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Reference: Interactive Blocks
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="05-example-lesson/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Reference: Example Lesson
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="06-test-publish-ship/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Reference: Publish & Ship
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="outside-the-app/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Appendix: Working Outside the App
+    7. Test and Publish
   </span>
   
 
@@ -848,26 +496,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="07-final-assessment/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Final Assessment
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -885,6 +513,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -893,54 +523,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-to-create-trainings-the-master-workshop" class="md-nav__link">
+  <a href="#what-a-training-is" class="md-nav__link">
     <span class="md-ellipsis">
-      How to Create Trainings — the master workshop
+      What a training is
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#content-matters-most" class="md-nav__link">
+  <a href="#what-you-will-do" class="md-nav__link">
     <span class="md-ellipsis">
-      Content matters most
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-it-is-delivered" class="md-nav__link">
-    <span class="md-ellipsis">
-      How it is delivered
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#where-things-stand" class="md-nav__link">
-    <span class="md-ellipsis">
-      Where things stand
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-whole-picture-in-one-diagram" class="md-nav__link">
-    <span class="md-ellipsis">
-      The whole picture in one diagram
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#follow-the-menu-in-order" class="md-nav__link">
-    <span class="md-ellipsis">
-      Follow the menu in order
+      What you will do
     </span>
   </a>
   
@@ -964,9 +558,7 @@
   
 
 
-  <h1>Welcome</h1>
-
-<h2 id="how-to-create-trainings-the-master-workshop">How to Create Trainings — the master workshop<a class="headerlink" href="#how-to-create-trainings-the-master-workshop" title="Permanent link">#</a></h2>
+<h1 id="how-to-create-trainings">How to Create Trainings<a class="headerlink" href="#how-to-create-trainings" title="Permanent link">#</a></h1>
 <div class="admonition example">
 <p class="admonition-title">Support Policy - experiment, share feedback, and help shape the future</p>
 <p>This repository is part of an enablement project created by the Center of Excellence at Dynatrace. Our mission is to empower you to explore and adopt these resources to accelerate innovation.
@@ -978,212 +570,72 @@ Support is community-driven and provided exclusively via <a href="https://github
 </ul>
 <p>We encourage you to experiment, <a href="https://forms.office.com/r/QaCx6VAJe8">share feedback</a>, and help shape the future. Start building today!</p>
 </div>
-<p>This is the one place that explains <strong>how to create a training</strong> for the Dynatrace Enablement app <em>and</em> <strong>how it works underneath</strong>: what runs when a learner clicks <em>Start</em>, where the Dynatrace tokens come from, how the Kubernetes cluster and the DynaKube get built, and how every step becomes a check the platform can verify — for a learner, and for itself every night.</p>
-<h2 id="content-matters-most">Content matters most<a class="headerlink" href="#content-matters-most" title="Permanent link">#</a></h2>
-<p>The platform is the vehicle; the value is in <strong>curated, interactive content</strong>. A training built the interactive way — like the golden example, <a href="https://github.com/dynatrace-wwse/enablement-kubernetes-101">Kubernetes 101</a> — gives every step a <strong>check, a quiz or an assertion</strong>. The learner is validated against the running container, and against Grail with DQL. That buys three things a slide deck or a static lab never will:</p>
+<p>This training shows you how to make a hands-on training and how to teach it. It is itself such a training: you read a step, do something in a real lab, and the app checks your work.</p>
+<h2 id="what-a-training-is">What a training is<a class="headerlink" href="#what-a-training-is" title="Permanent link">#</a></h2>
+<p>A training is a <strong>GitHub repository</strong> with two parts:</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>What you get</th>
+<th>Part</th>
+<th>Where</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>You see who got how far</strong></td>
-<td>Every check, answer and completed step is recorded per learner. You see exactly how far each customer got and whether they understood the concept — not just whether they showed up.</td>
+<td>The steps</td>
+<td><code>mkdocs.yaml</code> and <code>docs/*.md</code></td>
+<td>Text, commands, checks, questions and solutions</td>
 </tr>
 <tr>
-<td><strong>Environments are disposable</strong></td>
-<td>Because every step carries its <strong>solution</strong>, an environment can be shut down to save cost and <strong>recreated at the step where the learner left off</strong>: the platform replays the solutions of the completed steps into a fresh container.</td>
-</tr>
-<tr>
-<td><strong>Content stays valid</strong></td>
-<td>Because the solutions are baked into the steps, a pipeline can run the <strong>whole training end to end</strong> — solutions, shell checks and DQL checks against a real tenant — every night. You build it once; the platform keeps proving it still works.</td>
+<td>The lab</td>
+<td><code>.devcontainer/</code></td>
+<td>Scripts that build the learner's environment</td>
 </tr>
 </tbody>
 </table>
-<h2 id="how-it-is-delivered">How it is delivered<a class="headerlink" href="#how-it-is-delivered" title="Permanent link">#</a></h2>
-<p>You decide how, and to whom, a training is delivered — per training, and it can be mixed:</p>
-<ul>
-<li><strong>Self-service</strong> — customers open the app in their own tenant and do the training on their own, at their own pace.</li>
-<li><strong>Instructor-led workshops</strong> — a roster by email or a workshop join code, a <strong>live board</strong> showing every learner's progress, <strong>chat and raise-hand</strong> for questions, and a shared <strong>Workshop Pad</strong> (welcome notes, solutions, Q&amp;A). Workshops work <strong>across tenants</strong>, so customers join from their own environments.</li>
-</ul>
-<p>This is not theoretical: four bootcamps have been delivered with it — one in APAC, two in EMEA and one in NORAM — each with 50 to 100 attendees across multiple tenants.</p>
-<h2 id="where-things-stand">Where things stand<a class="headerlink" href="#where-things-stand" title="Permanent link">#</a></h2>
-<p>Every repository in the worldwide SE GitHub organization (<a href="https://github.com/dynatrace-wwse">dynatrace-wwse</a>) is already imported into the app — but most are <strong>not interactive yet</strong>. That is the gap this template closes.</p>
-<p>You build a training <strong>inside the app</strong>, in its <strong>training editor</strong> (the <strong>Editor</strong> entry in the app's header, <em>Training Creator</em>): open or fork the repository, start a live environment, write the steps, test every check and solution, recreate the environment, commit and open a pull request — and then take the training as a learner. No VS Code, no Codespace, no second application. This site follows that flow, one page per step.</p>
-<p>VS Code, Codespaces and local Dev Containers still work — the repository is the same — but they are optional. They are collected in one place: <a href="outside-the-app/">Appendix — Working Outside the App</a>.</p>
-<h2 id="the-whole-picture-in-one-diagram">The whole picture in one diagram<a class="headerlink" href="#the-whole-picture-in-one-diagram" title="Permanent link">#</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a> YOUR TRAINING REPO (GitHub)                 DYNATRACE ENABLEMENT APP (learner's tenant)
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a> ─────────────────────────────               ───────────────────────────────────────────
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a> mkdocs.yaml + docs/*.md  ── import ───────► steps, quizzes, checks, solutions (UI)
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a> .assessment/*.json       ── import ───────► scored assessments
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a> .devcontainer/yaml/dt-tokens.yaml ────────► mints tokens in the learner's tenant
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                                                    │
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>                                                    ▼  (tokens + DT_HOSTGROUP)
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>                                             ORBITAL — one container per learner
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>                                             ───────────────────────────────────
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a> .devcontainer/post-create.sh ─────────────► runs post-create.sh, then post-start.sh
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a> .devcontainer/util/my_functions.sh ───────► your functions, loaded in every shell
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a> .devcontainer/yaml/dynakube-config.yaml ──► k3d cluster + Dynatrace Operator + DynaKube + apps
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>                                                    │
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   shell checks / solutions  ◄── terminal ──────────┤
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>   DQL checks  ◄── Grail ◄── logs, traces, metrics ─┘
-</span></code></pre></div>
-<h2 id="follow-the-menu-in-order">Follow the menu in order<a class="headerlink" href="#follow-the-menu-in-order" title="Permanent link">#</a></h2>
-<p>The numbered pages are the editor flow, in the order you work:</p>
+<p>The <strong>Enablement App</strong> shows the steps inside Dynatrace. <strong>Orbital</strong>, the service behind the app, starts the labs. A lab is a container with its own terminal and, in most trainings, its own small Kubernetes cluster. Learners need only a browser.</p>
+<h2 id="what-you-will-do">What you will do<a class="headerlink" href="#what-you-will-do" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
 <th>Step</th>
-<th>Page</th>
-<th>What you do</th>
+<th>You learn</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>00</code></td>
-<td><a href="00-getting-started/">Getting Started</a></td>
-<td>Install the app, turn on the Training Creator, connect GitHub, take Kubernetes 101 as a learner</td>
+<td><strong>1. Choose tenants and labs</strong></td>
+<td>Who works in which tenant, and what is shared</td>
 </tr>
 <tr>
-<td><code>01</code></td>
-<td><a href="open-a-training/">Open or Fork a Training</a></td>
-<td>Pick a training in the editor, fork it or start a branch</td>
+<td><strong>2. Write a step</strong></td>
+<td>The editor, and the parts of a step</td>
 </tr>
 <tr>
-<td><code>02</code></td>
-<td><a href="start-environment/">Start the Environment</a></td>
-<td>One live container for your branch: terminal, apps, provisioning log</td>
+<td><strong>3. Check the work</strong></td>
+<td>Checks in the shell and in Grail, questions, solutions</td>
 </tr>
 <tr>
-<td><code>03</code></td>
-<td><a href="command-center/">Command Center</a></td>
-<td>Run any command, framework function or DQL against that environment</td>
+<td><strong>4. Self-service</strong></td>
+<td>People learn alone, at any time</td>
 </tr>
 <tr>
-<td><code>04</code></td>
-<td><a href="write-and-test/">Write and Test Steps</a></td>
-<td>Source / Preview / Split, Insert, Problems, <strong>Test step</strong>, <strong>Run test</strong>, <strong>Run validation</strong></td>
+<td><strong>5. Run a workshop</strong></td>
+<td>Book, invite, start, end</td>
 </tr>
 <tr>
-<td><code>05</code></td>
-<td><a href="recreate-environment/">Recreate the Environment</a></td>
-<td>Rebuild from the branch and replay the solutions up to a step</td>
+<td><strong>6. Follow and help learners</strong></td>
+<td>Progress, raised hands, opening a learner's terminal</td>
 </tr>
 <tr>
-<td><code>06</code></td>
-<td><a href="commit-and-pr/">Commit and Open a PR</a></td>
-<td>Commit to your branch, validate, open the pull request</td>
-</tr>
-<tr>
-<td><code>07</code></td>
-<td><a href="test-as-learner/">Test as a Learner</a></td>
-<td>Preview for learners, then the real thing after the merge</td>
+<td><strong>7. Test and publish</strong></td>
+<td>Prove it works, then ship it</td>
 </tr>
 </tbody>
 </table>
-<p>Then the <strong>master workshop</strong> modules — what to decide and build before and around the steps. Each one has live checks you can press:</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Page</th>
-<th>What you learn</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>08</code></td>
-<td><a href="m1-kinds-of-trainings/">Kinds of Trainings and Workshops</a></td>
-<td>self-paced vs hands-on, self-service vs workshop-only, single vs multi-tenant, <code>delivery.yaml</code></td>
-</tr>
-<tr>
-<td><code>09</code></td>
-<td><a href="m2-environment/">The Environment</a></td>
-<td><code>post-create.sh</code>, <code>my_functions.sh</code>, <code>registerApp</code> and the ingress</td>
-</tr>
-<tr>
-<td><code>10</code></td>
-<td><a href="m3-dtctl-monaco/">dtctl and Monaco</a></td>
-<td>opt-in tools (<code>DT_TOOLS</code>), the seat token, per-learner Monaco with cleanup</td>
-</tr>
-<tr>
-<td><code>11</code></td>
-<td><a href="m4-shared-workshops/">Shared Infrastructure Workshops</a></td>
-<td><code>workshop-post-create.sh</code> / <code>workshop-post-start.sh</code>, one machine for the room</td>
-</tr>
-<tr>
-<td><code>12</code></td>
-<td><a href="m5-sizing/">Sizing</a></td>
-<td>capacity units, seats per machine, the shared machine's shape</td>
-</tr>
-<tr>
-<td><code>13</code></td>
-<td><a href="m6-dql-and-shell-blocks/">DQL and Shell Blocks, Live</a></td>
-<td>DQL fences and dashlets, DQL and shell checks, <code>STEP_SETUP</code>, <code>LAB_SOLUTION</code> with <code>timeout</code></td>
-</tr>
-<tr>
-<td><code>14</code></td>
-<td><a href="m7-validations/">Validations</a></td>
-<td>Problems, Checklist, Validate, the nightly test</td>
-</tr>
-<tr>
-<td><code>15</code></td>
-<td><a href="m8-deliver-everywhere/">Deliver It</a></td>
-<td>identity vs display name, profiles, self-service and workshops</td>
-</tr>
-</tbody>
-</table>
-<p>The <strong>Reference</strong> pages explain what you write — keep them open beside the editor:</p>
-<table>
-<thead>
-<tr>
-<th>Page</th>
-<th>What it covers</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01-how-it-works/">How It Works</a></td>
-<td>The app, Orbital and the container — what happens when a learner clicks <em>Start</em></td>
-</tr>
-<tr>
-<td><a href="02-automation/">Automate the Environment</a></td>
-<td><code>post-create.sh</code>, framework functions, <code>my_functions.sh</code>, apps, <strong>tokens</strong> and the <strong>DynaKube</strong></td>
-</tr>
-<tr>
-<td><a href="03-lesson-anatomy/">Lesson Anatomy</a></td>
-<td><code>mkdocs.yaml</code>, front-matter, and the shape of a step: content → check → solution</td>
-</tr>
-<tr>
-<td><a href="04-interactive-blocks/">Interactive Blocks</a></td>
-<td>Every block type: shell and DQL checks, quizzes, solutions, assessments</td>
-</tr>
-<tr>
-<td><a href="05-example-lesson/">Example Lesson</a></td>
-<td>A complete lesson that uses all of it</td>
-</tr>
-<tr>
-<td><a href="06-test-publish-ship/">Publish &amp; Ship</a></td>
-<td>Refresh the app after a merge, bring the training into the org</td>
-</tr>
-<tr>
-<td><a href="outside-the-app/">Appendix — Working Outside the App</a></td>
-<td>Optional: VS Code, Codespaces, local Dev Containers, MkDocs preview</td>
-</tr>
-<tr>
-<td><a href="07-final-assessment/">Final Assessment</a></td>
-<td>The scored assessment that closes the training</td>
-</tr>
-</tbody>
-</table>
-<div class="grid cards">
-<ul>
-<li><a href="00-getting-started/">Start here: 00 — Getting Started <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span></a></li>
-</ul>
-</div>
+<p><strong>Start your environment now</strong> if it is not running yet. It takes a few minutes, and you need it in step 3. This lab installs no Dynatrace components: only a small cluster and a demo app.</p>
+<!-- LAB_NO_SOLUTION: introduction, nothing in the environment changes -->
 
 
 
@@ -1225,13 +677,13 @@ Support is community-driven and provided exclusively via <a href="https://github
         
         
           
-          <a href="00-getting-started/" class="md-footer__link md-footer__link--next" aria-label="Next: 00. Getting Started">
+          <a href="1-tenants-and-labs/" class="md-footer__link md-footer__link--next" aria-label="Next: 1. Choose Tenants and Labs">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                00. Getting Started
+                1. Choose Tenants and Labs
               </div>
             </div>
             <div class="md-footer__button md-icon">
