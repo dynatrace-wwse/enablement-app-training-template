@@ -13,6 +13,17 @@ You write a training in the **Editor**, inside the app. You can also use VS Code
 
 Registered trainers can also press **Generate a training** and get a first draft written by AI. Read it and run it yourself before you teach it.
 
+## Make the copy your own
+
+Do this before the first learner starts:
+
+1. **Rename the repository** on GitHub. Its name identifies the training: progress and workshops are tied to it, so do not rename it later.
+2. In the editor, open **Training details**. Set the name, description, difficulty and duration. Learners see them in the catalog.
+3. Replace the steps and the lab with yours.
+
+!!! warning "Your edits are only in this browser until you commit"
+    Press **Commit** often. Another browser or computer does not see uncommitted work.
+
 ## The parts of a step
 
 One page is one step. The order in `mkdocs.yaml` is the order of the steps. A good step has four parts:
@@ -46,7 +57,11 @@ deployTodoApp
 finalizePostCreation
 ```
 
+Does your app have a web page? End its function with `registerApp`. The learner then gets a button that opens it, so never write a web address in a step.
+
 Need Dynatrace in the cluster? Add the framework functions for it. The app creates the tokens in the learner's tenant, so nobody pastes one. See [Automate the environment](https://dynatrace-wwse.github.io/enablement-app-training-template/02-automation/).
+
+Try every command in the editor's **Command center** before you put it in a step. It runs there as it will run for the learner.
 
 !!! tip "Deploy only what the lesson needs"
     Every app you add makes each learner's lab slower to start and more expensive.

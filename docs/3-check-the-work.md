@@ -79,6 +79,15 @@ fetch logs, from:now()-15m
 
 Data needs a minute or two to arrive. Say so in the hint.
 
+## When learners share a tenant
+
+A training that works for one person can fail for thirty in the same tenant. Two rules prevent that:
+
+- **Put the session id in the name of everything a learner creates** in Dynatrace, such as a dashboard. Otherwise learners overwrite each other's work. In shell commands the session id is `$DT_HOSTGROUP`.
+- **Limit every DQL check** to the session id and to a short time. Otherwise one learner passes with another learner's data.
+
+To create dashboards or settings for each learner, use [Monaco](https://dynatrace-wwse.github.io/codespaces-framework/dtctl-monaco/). It handles the names for you.
+
 ## Ask a question
 
 <!-- LAB_QUESTION
@@ -97,9 +106,9 @@ explanation: "Only a query in Grail shows that the data arrived, and the session
 A solution lists the commands that complete the step. It is used in four places:
 
 - In a workshop, trainers see it on the step. They can explain it, or press **Run solution** to apply it to their own lab.
-- Learners see it when the trainer releases solutions, or when they are switched on for the tenant.
+- In a workshop, learners see it when the trainer releases solutions. Learners working alone see it when solutions are switched on for the tenant.
 - When a learner comes back later and starts a new lab, the solutions of the finished steps run again. The learner continues where they stopped.
-- An automated test can go through the whole training.
+- The nightly test uses it to go through the whole training (step 4).
 
 This step has one: it scales `todoapp`. A step where nothing changes says so instead, with *No solution* and a reason.
 

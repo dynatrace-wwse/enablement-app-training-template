@@ -127,7 +127,7 @@ The solution is what makes a training **self-maintaining**. One block (or severa
 
 Who uses it:
 
-- **Trainers** see *Show solution* / *Run solution* on every step — the way to rescue a stuck learner in a workshop. Learners see them only if a tenant admin enables **solutions mode**.
+- **Trainers** see *Show solution* / *Run solution* on every step of their workshop. *Run solution* acts on the trainer's own lab; to help a learner, open that learner's terminal. In a workshop, learners see solutions when the trainer releases them. Learners working alone see them only if a tenant admin enables **solutions mode**.
 - The **nightly training-test** runs `commands` with `LAB_WAIT=1` (so your `checkX` helpers wait instead of failing fast), then `verify`, then the step's checks. A training with a solution on every step is tested end to end, every night.
 - **Resume** replays the `commands` of every completed step into a fresh container. A step that changed the environment but has no solution is where resume stops.
 

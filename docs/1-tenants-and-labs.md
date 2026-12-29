@@ -19,7 +19,7 @@ You choose this when you book a workshop, under **Learner environments**.
 
 **Who creates the tenants?** Orbital does, before the class. It installs the app in them and sends the invitations. The trainer needs the right *May create environments*, which an administrator gives. Without it, the two creating choices are locked.
 
-Choose **one shared tenant** when people should see the same data or the class is small. Choose **separate tenants** when an exercise changes settings or needs admin rights.
+Choose **one shared tenant** when people should see the same data or the class is small. Choose **separate tenants** when an exercise changes settings or needs admin rights. For a **customer class**, we currently recommend created tenants.
 
 !!! warning "Created tenants are temporary"
     They are deleted 14 days after they were created. Use demo data only, never customer data.

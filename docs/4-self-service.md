@@ -19,7 +19,13 @@ A lab that nobody uses ends after 2 hours, and every lab ends after 12 hours. Th
 
 - **Write hints that help.** Nobody is there to ask. Say what to do when a check fails, not only that it failed.
 - **Decide about solutions.** Learners working alone do not see them by default. An administrator can turn them on for the whole tenant.
-- **Do not depend on one prepared tenant.** A learner may start in any tenant that has the app.
+- **Do not depend on one prepared tenant.** A learner may start in any tenant that has the app. An administrator installs it once, from the [registration page](https://autonomous-enablements.whydevslovedynatrace.com/#register).
+
+## Keep it working
+
+Nobody watches a self-service training, so let a machine do it. The **nightly test** starts a lab, runs every solution and every check, and reports what broke. It finds a change in the product before your learners do.
+
+It can only test steps that have a solution and a check. When your training is in the shared catalog, ask WW-SE-COE-Enablement@dynatrace.com to add it to the nightly test.
 
 ## When self-service is not available
 
