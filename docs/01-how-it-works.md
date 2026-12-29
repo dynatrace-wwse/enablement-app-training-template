@@ -87,7 +87,3 @@ The same training, unchanged, is delivered two ways:
 | Lesson UI | MkDocs on port 8000 / GitHub Pages | the app |
 
 A training that works in a Codespace works on Orbital — that is the point of building on the framework.
-
-<div class="grid cards" markdown>
-- [Automate the Environment :octicons-arrow-right-24:](02-automation.md)
-</div>

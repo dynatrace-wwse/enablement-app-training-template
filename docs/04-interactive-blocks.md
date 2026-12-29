@@ -1,6 +1,6 @@
 # Reference — Interactive Blocks
 
-Every block the app understands, with its source and — where it makes sense — a **live** instance you can click on this page. Blocks are HTML comments: invisible on GitHub Pages, rendered as buttons, quizzes and panels in the app.
+Every block the app understands, with its source. Blocks are HTML comments: invisible on GitHub Pages, rendered as buttons, quizzes and panels in the app.
 
 | Block | Purpose | Runs in |
 |---|---|---|
@@ -43,19 +43,6 @@ A raw one-liner works too — count with `grep -c` and compare with `gt`:
 
 --8<-- "snippets/blocks/shell-verification-count.md"
 
-Live — this runs the template's `checkNodeReady` in your container:
-
-<!-- LAB_QUESTION
-type: shell-verification
-question: "Verify the cluster node is Ready"
-buttonText: "Check Cluster"
-command: "checkNodeReady"
-expect:
-  operator: exit-zero
-hint: "The cluster is started by post-create.sh. Wait a minute and try again."
-explanation: "The cluster node is Ready."
--->
-
 !!! tip "Write checks that fail fast and tell the truth"
     Always add `2>/dev/null` and `--no-headers` to `kubectl`, so an error cannot inflate a count. And make sure your check *can* fail: run it once before the step's action and confirm it says no.
 
@@ -77,25 +64,10 @@ Compare a number with `field`:
 
 --8<-- "snippets/blocks/dql-verification-field.md"
 
-**Let the learner press the button.** Telemetry takes a minute or two to arrive, so say so in the `hint` — the learner waits and checks again. The app also accepts `pollSeconds` (5–60) **and** `timeoutSeconds` (10–300), which re-run the check in the background until it passes or times out; this template deliberately does not use them, so every check runs only when the learner asks for it and a failure is always visible. Give both or neither — one alone is dropped with an import warning.
+**Let the learner press the button.** Telemetry takes a minute or two to arrive, so say so in the `hint` — the learner waits and checks again. The app also accepts `pollSeconds` (5–60) **and** `timeoutSeconds` (10–300), which re-run the check in the background until it passes or times out; without them a check runs only when the learner asks for it, so a failure is always visible. Give both or neither — one alone is dropped with an import warning.
 
 !!! warning "`fetch spans`: bound it with `from:`, never `filter timestamp`"
     On spans `timestamp` is **null** (a span has `start_time` / `end_time`), so `| filter timestamp > now()-15m` returns nothing — the check fails as an empty result, which looks exactly like "the data never arrived". Use `from:now()-15m`, which works for logs too. `service.name` is null on spans as well — filter on `span.name` or `endpoint.name`.
-
-Live — does your tenant answer?
-
-<!-- LAB_QUESTION
-type: dql-verification
-question: "Verify your tenant answers a DQL query"
-buttonText: "Run DQL"
-dql: "fetch dt.system.buckets | summarize count = count()"
-expect:
-  operator: gte
-  field: count
-  value: 1
-hint: "The app could not run the query. Check that you are signed in to the tenant."
-explanation: "The query ran in your tenant — DQL checks work here."
--->
 
 ### Template variables — one query, every learner isolated
 
@@ -138,18 +110,6 @@ listed options and none of the others. Ticking some of them, and nothing wrong, 
 with no repeats; the editor's **Validate** and the import both refuse a list that breaks this.
 Needs an Enablement App newer than 1.0.442 — an older app drops a list-`correct` question on import,
 with a warning.
-
-<!-- LAB_QUESTION
-type: multiple-choice
-question: "Where does a shell-verification command run?"
-options:
-  - "In the learner's container, the same shell as their terminal"
-  - "In the Dynatrace tenant, as a DQL query"
-  - "On the GitHub Pages site"
-  - "In the trainer's browser"
-correct: 0
-explanation: "Orbital executes it in the learner's container — which is why it can call your my_functions.sh helpers."
--->
 
 ---
 
@@ -232,7 +192,7 @@ A multi-question, scored assessment lives in `.assessment/<id>.json` and is plac
 
 Questions can also be `"type": "dql-verification"` with a `dql` field (placeholders work there too; escape quotes in JSON). Validate the file with `python3 -m json.tool .assessment/<id>.json`.
 
-**One assessment, on the last step.** A step that carries an assessment can be completed once every question is answered — the score is recorded, passing is not required — and the app reads one `LAB_QUESTIONAIRE` line per page. Bind each assessment once, on the final page of the training — this template's own, `template-authoring-fundamentals`, is on [Final Assessment](07-final-assessment.md).
+**One assessment, on the last step.** A step that carries an assessment can be completed once every question is answered — the score is recorded, passing is not required — and the app reads one `LAB_QUESTIONAIRE` line per page. Bind each assessment once, on the final page of the training.
 
 ---
 
@@ -251,9 +211,3 @@ The learner cannot continue until they enter a code the instructor reveals live 
 - `hs-video` — a video card: `url|title|description`, with `|` written as `%7C`. YouTube links render as a thumbnail.
 - `hs-doc` — a document card: `url|title|kind`, where kind is `powerpoint`, `pdf` or `word`.
 - `dt-app` — a button that opens a Dynatrace app by id (`dynatrace.kubernetes`, `dynatrace.distributedtraces`, `dynatrace.notebooks`, …). The `(placeholder)` href is ignored.
-
-<!-- LAB_NO_SOLUTION: reference page — the only check is a read-only sanity check of the provisioned cluster -->
-
-<div class="grid cards" markdown>
-- [Example Lesson :octicons-arrow-right-24:](05-example-lesson.md)
-</div>

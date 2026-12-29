@@ -1,6 +1,6 @@
-# 11 — Shared Infrastructure: the Workshop Shell File
+# Reference — Shared Infrastructure
 
-Some workshops cannot give every learner a personal environment — a GPU box for an AI agent, a large application estate, a fault scenario everyone hunts together. For those, a training ships **one shared machine for the whole room**, built by its own scripts:
+Some workshops cannot give every learner the full system: it is too large, or everybody investigates the same fault. For those, a training ships **one shared machine for the whole room**, built by its own scripts:
 
 | Script | Runs on | When |
 |---|---|---|
@@ -8,7 +8,7 @@ Some workshops cannot give every learner a personal environment — a GPU box fo
 | `.devcontainer/workshop-post-start.sh` | the shared machine | every start — and after the trainer presses **Refresh tokens** |
 | `.devcontainer/post-create.sh` / `post-start.sh` | each **learner seat** (if seats are personal) | as for any hands-on training |
 
-The presence of `workshop-post-create.sh` **is** the declaration of shared infrastructure — Orbital derives it, you never set a flag. And it binds the training: it must declare `workshop-only` **and** `same-tenant` (see [Kinds of Trainings](m1-kinds-of-trainings.md)), or Orbital refuses to start it in shared mode (`400 shared_needs_single_tenancy`).
+The presence of `workshop-post-create.sh` **is** the declaration of shared infrastructure — Orbital derives it, you never set a flag. And it binds the training: it must declare `workshop-only` **and** `same-tenant` (see [Choose Tenants and Labs](1-tenants-and-labs.md)), or Orbital refuses to start it in shared mode (`400 shared_needs_single_tenancy`).
 
 !!! note "Why this training ships no workshop shell file"
     Shipping one would make this training workshop-only and single-tenant — and it is meant to run in every tenant, self-service. The scripts below are taken from real shared trainings: [test-internal-shared-workshop](https://github.com/dynatrace-wwse/test-internal-shared-workshop) and [Build Your Own Agent](https://github.com/dynatrace-wwse/enablement-build-your-own-agent).
@@ -58,30 +58,19 @@ Rules that keep a shared box healthy:
 
 The trainer sees the shared machine in the app's **Shared Workspace** tab — build log, terminal, registered apps — and decides what learners see: **share terminal** and **share apps** are off by default. A learner without sharing gets nothing; with apps shared, they get app links only, never the IDE.
 
-Learner seats beside a shared machine (`seats.personal: true`) are not built yet, so a shared training declares `seats.personal: false`.
+## Settings in `delivery.yaml`
 
-<!-- LAB_QUESTION
-type: multiple-choice
-question: "The trainer presses Refresh tokens on a shared workshop. Which script runs, and what must it do?"
-options:
-  - "post-create.sh — rebuild everything from scratch"
-  - "workshop-post-start.sh — re-read .env and re-apply whatever carries the token, idempotently"
-  - "workshop-post-create.sh — it always runs again"
-  - "No script runs; tokens update in place"
-correct: 1
-explanation: "A refresh runs workshop-post-start.sh on the existing machine. It re-reads the refreshed .env and re-applies token consumers such as the DynaKube."
--->
+```yaml title=".devcontainer/delivery.yaml"
+version: 1                   # required
+type: same-tenant            # required with a shared machine
+availability: workshop-only  # required with a shared machine
+seats:
+  personal: false            # true only together with mode: dtctl-only
+  mode: full                 # full | dtctl-only
+shared:
+  instance: m6a.4xlarge      # optional: the shared machine's shape
+```
 
-<!-- LAB_QUESTION
-type: multiple-choice
-question: "Which declaration does Orbital require from a training that ships workshop-post-create.sh?"
-options:
-  - "availability: self-service, tenancy any"
-  - "availability: workshop-only and type: multi-tenant"
-  - "availability: workshop-only and type: same-tenant"
-  - "None — the script is enough"
-correct: 2
-explanation: "Shared infrastructure is derived from the script and must be workshop-only and single-tenant (same-tenant)."
--->
-
-<!-- LAB_NO_SOLUTION: reading step with knowledge checks — this training ships no shared script on purpose -->
+- `personal: true` with `mode: dtctl-only` gives each learner a small container of their own beside the shared machine: the command-line tools, no cluster. A full personal lab beside a shared machine is refused. Example: [Build Your Own Agent](https://github.com/dynatrace-wwse/enablement-build-your-own-agent/blob/main/.devcontainer/delivery.yaml).
+- An unknown key or a wrong value makes the whole file invalid, and the shared workshop is refused.
+- A machine shape outside the allowed list is refused at booking. It is never replaced silently.

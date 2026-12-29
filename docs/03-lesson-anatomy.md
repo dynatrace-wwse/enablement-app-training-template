@@ -79,21 +79,3 @@ To show block syntax on a page (as this template does), keep the example in a fi
 ## MkDocs formatting
 
 Admonitions (`!!! tip`, `!!! warning`, …), fenced code blocks, tables and images render both on GitHub Pages and in the app. A ```` ```dql ```` code block renders as a query the learner can open and run. `--8<--` snippet includes and `grid cards` navigation are stripped on import — they are for the GitHub Pages site only.
-
-<!-- LAB_QUESTION
-type: multiple-choice
-question: "A step asks the learner to restart a deployment. What must it carry so the nightly test and resume can pass it?"
-options:
-  - "A LAB_SOLUTION whose commands perform the restart and whose verify proves it"
-  - "A longer hint on the shell-verification block"
-  - "A STEP_SETUP that performs the restart when the step opens"
-  - "Nothing — the nightly test only reads the Markdown"
-correct: 0
-explanation: "Automation cannot click or type. The LAB_SOLUTION commands are what the nightly training-test and resume replay execute; verify proves they worked. A STEP_SETUP would do the learner's work for them."
--->
-
-<!-- LAB_NO_SOLUTION: concept page — nothing in the environment changes -->
-
-<div class="grid cards" markdown>
-- [Interactive Blocks :octicons-arrow-right-24:](04-interactive-blocks.md)
-</div>
