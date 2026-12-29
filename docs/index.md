@@ -26,14 +26,14 @@ The **Enablement App** shows the steps inside Dynatrace. **Orbital**, the servic
 
 | Step | You learn |
 |---|---|
-| [1. Choose tenants and labs](1-tenants-and-labs.md) | Who works in which tenant, and what is shared |
-| [2. Write a step](2-write-a-step.md) | The editor, and the parts of a step |
-| [3. Check the work](3-check-the-work.md) | Checks in the shell and in Grail, questions, solutions |
-| [4. Self-service](4-self-service.md) | People learn alone, at any time |
-| [5. Run a workshop](5-run-a-workshop.md) | Book, invite, start, end |
-| [6. Follow and help learners](6-follow-and-help.md) | Progress, raised hands, opening a learner's terminal |
-| [7. Test and publish](7-test-and-publish.md) | Prove it works, then ship it |
+| **1. Choose tenants and labs** | Who works in which tenant, and what is shared |
+| **2. Write a step** | The editor, and the parts of a step |
+| **3. Check the work** | Checks in the shell and in Grail, questions, solutions |
+| **4. Self-service** | People learn alone, at any time |
+| **5. Run a workshop** | Book, invite, start, end |
+| **6. Follow and help learners** | Progress, raised hands, opening a learner's terminal |
+| **7. Test and publish** | Prove it works, then ship it |
 
-**Start the environment now.** It takes a few minutes, and you need it in step 3. This lab installs no Dynatrace components: only a small cluster and a demo app.
+**Start your environment now** if it is not running yet. It takes a few minutes, and you need it in step 3. This lab installs no Dynatrace components: only a small cluster and a demo app.
 
 <!-- LAB_NO_SOLUTION: introduction, nothing in the environment changes -->

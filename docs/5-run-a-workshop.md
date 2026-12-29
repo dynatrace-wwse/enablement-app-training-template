@@ -6,6 +6,8 @@ A workshop is a training taught to a group at a set time. You need to be a **reg
 
 Open **Workshops** and press **+ New workshop**.
 
+![The top of the booking form: title, description, training, branch and roster](img/workshop-create.png)
+
 | Field | Good to know |
 |---|---|
 | **Training** | One workshop teaches one training |
@@ -32,15 +34,19 @@ If tenants are created, each person must accept the Dynatrace invitation before 
 1. **Infrastructure**, then **Start provisioning**, when the machines are up. The labs are then ready when people arrive.
 2. **Open Classroom.** Learners can read your welcome text and chat. They have no steps yet.
 3. **Start workshop.** The steps open. Missing labs are built now.
-4. **Set the pace.** A new workshop holds the class at your step. Move on, or switch the hold off. Otherwise everyone waits at the first step.
-5. **End** when everybody has finished.
+4. **Set the pace.** **Hold the class here** is on at the start: learners cannot open a step after yours. Move the class forward, or switch it off so that everyone works at their own pace.
+5. **End workshop** when everybody has finished.
+
+![The trainer's view with an open classroom: Start workshop, Infrastructure, and the welcome text](img/workshop-classroom.png)
+
+![Infrastructure: how long before the start the machines run, the duration, and Start provisioning](img/workshop-infrastructure.png)
 
 !!! danger "End is final"
     It deletes every lab of the workshop. An ended workshop cannot be started again. For a break, do nothing.
 
 ## Practise first
 
-Book a workshop with two or three colleagues and switch on **Use self-service lanes**. It uses a machine that is always on, so no new one is started. This works for up to 5 people, trainers included.
+Book a workshop with two or three colleagues and switch on **Use self-service lanes**. It uses a machine that is always on, if that machine has room. Otherwise a new one is started. This works for up to 5 people, trainers included.
 
 <!-- LAB_QUESTION
 type: multiple-choice

@@ -44,6 +44,14 @@ hint: "Run the command above in the terminal, wait a few seconds, then check aga
 !!! warning "A check that cannot fail proves nothing"
     Always run your check once **before** the step is done, and see it fail.
 
+A failed check shows what the function printed, and your hint:
+
+![A failed check: the output says one ready replica, expected at least two](img/check-failed.png)
+
+A passed check shows your explanation:
+
+![A passed check: Verified](img/check-passed.png)
+
 ## Check in Grail
 
 A DQL check runs a query in the learner's tenant. This one only asks whether Grail answers, so it works in every tenant.
@@ -61,7 +69,7 @@ hint: "The app could not run the query. Check that you are signed in to the tena
 explanation: "The query ran in your tenant and returned at least one bucket."
 -->
 
-In a real training you check the learner's own data. Write `{{DT_SESSION_ID}}` in the query. The app replaces it with the learner's session id, so people who share a tenant are checked separately:
+In a real training you check the learner's own data. Write the variable `DT_SESSION_ID` between double curly brackets. The app replaces it with the learner's session id, so people who share a tenant are checked separately. In the app, you see your own id in this query:
 
 ```dql
 fetch logs, from:now()-15m
@@ -88,12 +96,14 @@ explanation: "Only a query in Grail shows that the data arrived, and the session
 
 A solution lists the commands that complete the step. It is used in four places:
 
-- The trainer presses **Run solution** for a learner who is stuck.
-- A learner can see it when solutions are switched on.
-- When a lab is rebuilt, the solutions of the finished steps run again, so the learner continues where they stopped.
+- In a workshop, trainers see it on the step. They can explain it, or press **Run solution** to apply it to their own lab.
+- Learners see it when the trainer releases solutions, or when they are switched on for the tenant.
+- When a learner comes back later and starts a new lab, the solutions of the finished steps run again. The learner continues where they stopped.
 - An automated test can go through the whole training.
 
 This step has one: it scales `todoapp`. A step where nothing changes says so instead, with *No solution* and a reason.
+
+![What a trainer sees on this step: Show solution and Run solution](img/solution-trainer.png)
 
 <!-- LAB_SOLUTION
 reveal: |

@@ -9,7 +9,11 @@ Test in this order. Each level proves more and takes longer.
 | **Validate in running environment** | Every step, in the lab you have | The steps work together |
 | **Validate in a new container** | Every step, in a new lab from your last commit | The training works from the beginning |
 
+The editor shows two **Validate** buttons. The first uses the lab you have, the one with the box uses a new container. Point at a button to see which is which.
+
 Only **Validate in a new container** marks the commit as validated.
+
+![A passed validation: every stage and step passed, questions are not verified](img/editor-validated.png)
 
 ## Publish
 

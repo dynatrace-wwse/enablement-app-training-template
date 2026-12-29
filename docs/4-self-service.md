@@ -9,12 +9,16 @@ People train alone, when they want. There is no booking and no trainer. You are 
 3. Follow the steps and press the checks.
 4. See the results under **Progress**.
 
+![A training before the start, with the Start Environment button](img/self-service-start.png)
+
+![Progress: the learner's trainings with status and progress](img/progress.png)
+
 A lab that nobody uses ends after 2 hours, and every lab ends after 12 hours. These are the defaults. **Progress stays when a lab ends.** The learner can start a new lab and continue.
 
 ## Make a training work without a trainer
 
 - **Write hints that help.** Nobody is there to ask. Say what to do when a check fails, not only that it failed.
-- **Decide about solutions.** Learners do not see them by default. An administrator can turn them on for the whole tenant.
+- **Decide about solutions.** Learners working alone do not see them by default. An administrator can turn them on for the whole tenant.
 - **Do not depend on one prepared tenant.** A learner may start in any tenant that has the app.
 
 ## When self-service is not available

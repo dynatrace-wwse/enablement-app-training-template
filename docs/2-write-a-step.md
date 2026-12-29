@@ -9,6 +9,8 @@ You write a training in the **Editor**, inside the app. You can also use VS Code
 3. Choose a training and create a branch. If you may not write to the repository, fork it. To start a **new** training, fork *How to Create Trainings* and change it.
 4. Press **Start environment**. You get the same lab a learner gets.
 
+![The editor: the steps on the left, Markdown and preview in the middle, Insert on the right](img/editor.png)
+
 Registered trainers can also press **Generate a training** and get a first draft written by AI. Read it and run it yourself before you teach it.
 
 ## The parts of a step

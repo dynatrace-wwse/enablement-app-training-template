@@ -9,6 +9,8 @@ Two choices shape every training you deliver. They are separate:
 
 You choose this when you book a workshop, under **Learner environments**.
 
+![The booking form: three choices for learner environments, date, seats and duration](img/workshop-environments.png)
+
 | | Who works where | Tenants created |
 |---|---|---|
 | **No new environment** | Everyone in the tenant where you book, or each learner in their own tenant with the join code | 0 |
