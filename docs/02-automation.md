@@ -213,6 +213,12 @@ Framework docs: [Secrets & environment](https://dynatrace-wwse.github.io/codespa
 
 ---
 
+## Training variables: values a person sets
+
+Some trainings need a value that nobody can mint, such as a room password or the address of a workshop service. Declare it in the same `dt-tokens.yaml`, under `variables:`. A person then sets the value, for all deliveries or for one workshop. Never write such a value into the repository. Fields and rules: [Training variables](https://dynatrace-wwse.github.io/codespaces-framework/dynatrace-integration/#training-variables-values-a-person-assigns-never-minted).
+
+---
+
 ## The DynaKube: defaults and your override
 
 There is no DynaKube manifest to maintain. `deployDynatrace` (and `generateDynakube`) **generate** it at run time into `.devcontainer/yaml/gen/dynakube.yaml`, from two flat YAML files:

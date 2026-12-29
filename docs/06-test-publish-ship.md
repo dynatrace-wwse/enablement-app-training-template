@@ -36,6 +36,8 @@ Then decide how customers get it: **self-service**, a **workshop series**, or bo
 
 ## Before you ask for review
 
+In the editor, **Insert → Checklist** adds a review item to a page. Learners never see it. An open *Human review* or *Before submit* item blocks **Create PR**.
+
 - [ ] Every step has a check (shell, DQL or quiz)
 - [ ] Every step that changes the environment has a `LAB_SOLUTION` whose `verify` proves it; every other step has `LAB_NO_SOLUTION`
 - [ ] Every check fails before its step and passes after its solution (Command center, then **Run solution**)

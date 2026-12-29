@@ -97,6 +97,21 @@ The cluster name *ends with* the session id, so `==` never matches. DQL accepts 
 
 ---
 
+## DQL queries and charts in the text
+
+A ` ```dql ` code block becomes a query the learner can run and open in a Notebook. It checks nothing: use it to explore data. To draw the result as one chart, name the view in braces:
+
+````markdown
+```dql { .bar title="Buckets per table" }
+fetch dt.system.buckets
+| summarize buckets = count(), by:{dt.system.table}
+```
+````
+
+Views: `.records`, `.raw`, `.timeseries`, `.bar`, `.pie`, `.donut`, `.honeycomb`, `.gauge`, `.meter`, `.single`. Keep the braces and the space after `dql`.
+
+---
+
 ## `multiple-choice` — check the understanding
 
 --8<-- "snippets/blocks/multiple-choice.md"
