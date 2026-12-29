@@ -1,6 +1,6 @@
 # Reference — Publish & Ship
 
-From a merged pull request to a training the dynatrace-wwse nightly pipeline keeps green. Testing and the pull request itself happen in the editor: [04 — Write and Test Steps](write-and-test.md), [06 — Commit and Open a PR](commit-and-pr.md) and [07 — Test as a Learner](test-as-learner.md). Building the MkDocs site and testing in a Codespace are in the [appendix](outside-the-app.md).
+From a merged pull request to a training the dynatrace-wwse nightly pipeline keeps green. Testing and the pull request itself happen in the editor: see [7. Test and Publish](7-test-and-publish.md). Building the MkDocs site and testing in a Codespace are in the [appendix](outside-the-app.md).
 
 ---
 
@@ -38,7 +38,7 @@ Then decide how customers get it: **self-service**, a **workshop series**, or bo
 
 - [ ] Every step has a check (shell, DQL or quiz)
 - [ ] Every step that changes the environment has a `LAB_SOLUTION` whose `verify` proves it; every other step has `LAB_NO_SOLUTION`
-- [ ] Every check fails before its step and passes after its solution (Command center, then **Test step**)
+- [ ] Every check fails before its step and passes after its solution (Command center, then **Run solution**)
 - [ ] **Recreate container** on the last step replays every earlier solution without a stop
 - [ ] Every DQL check has `from:` and `endsWith(k8s.cluster.name, "{{DT_SESSION_ID}}")`
 - [ ] No interactive block sits inside a code fence
@@ -48,23 +48,3 @@ Then decide how customers get it: **self-service**, a **workshop series**, or bo
 - [ ] `installMkdocs` / `exposeMkdocs` are commented out in `post-create.sh` / `post-start.sh`
 - [ ] Taken once as a learner (**Preview for learners**) and once as a workshop trainer
 - [ ] After the merge: refreshed in the app, and the changed steps show the latest content
-
-<!-- LAB_QUESTION
-type: multiple-choice
-question: "Your training passes every check in a Codespace. What does the nightly training-test add?"
-options:
-  - "It provisions a real session, runs every step's solution and verify, then every shell and DQL check against a real tenant — every night"
-  - "It only checks that the Markdown renders on GitHub Pages"
-  - "It validates the DQL syntax without running the queries"
-  - "Nothing — the integration test already covers the steps"
-correct: 0
-explanation: "The training-test drives the whole training end to end with the solutions, so a Dynatrace or framework change that breaks a step is caught the next morning."
--->
-
-<!-- LAB_NO_SOLUTION: publishing guide — nothing in the environment changes -->
-
-<div class="grid cards" markdown>
-- [Resources :octicons-arrow-right-24:](resources.md)
-- [Appendix — Working Outside the App :octicons-arrow-right-24:](outside-the-app.md)
-- [Final Assessment :octicons-arrow-right-24:](07-final-assessment.md)
-</div>

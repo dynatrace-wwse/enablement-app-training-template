@@ -1,12 +1,7 @@
 #!/bin/bash
-#loading functions to script
+# Builds the learner's lab. Nothing here installs Dynatrace components.
 export SECONDS=0
 source .devcontainer/util/source_framework.sh
-
-# dtctl + Monaco (the framework's Dynatrace tools) are opt-in from framework
-# 1.23.0: setUpTerminal installs what DT_TOOLS names (dtctl, monaco or all),
-# first thing, so every step finds them. Older frameworks ignore it.
-export DT_TOOLS=all
 
 setUpTerminal
 
@@ -14,33 +9,10 @@ startK3dCluster
 
 installK9s
 
-#TODO: BeforeGoLive: uncomment this. This is only needed for professors to have the Mkdocs live in the container
-
-#installMkdocs
-
-
-# Dynatrace Operator can be deployed automatically
-#dynatraceDeployOperator
-
-# You can deploy CNFS or AppOnly
-#deployCloudNative
-#deployApplicationMonitoring
-
-# In here you deploy the Application you want
-# The TODO App will be deployed as a sample
+# The demo app that step 3 scales.
 deployTodoApp
 
-# The Astroshop keeping changes of demo.live needs certmanagerdocker
-#certmanagerInstall
-#certmanagerEnable
-#deployAstroshop
-
-# If you want to deploy your own App, just create a function in the functions.sh file and call it here.
-# deployMyCustomApp
-
-# If the Codespace was created via Workflow end2end test will be done, otherwise
-# it'll verify if there are error in the logs and will show them in the greeting as well a monitoring 
-# notification will be sent on the instantiation details
+# Verifies the creation and reports errors in the greeting.
 finalizePostCreation
 
 printInfoSection "Your dev container finished creating"

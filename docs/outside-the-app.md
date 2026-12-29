@@ -6,12 +6,12 @@ The editor's equivalents, for orientation:
 
 | Outside the app | In the editor |
 |---|---|
-| a terminal in VS Code or the Codespace | **Open terminal** (Workspace tab) and the [Command center](command-center.md) |
-| desktop VS Code | **Open in VS Code**, or **Ctrl+Alt+Shift+V** (Mac `⌃⌥⇧V`), while your environment runs ([how](start-environment.md#the-workspace-tab)) |
+| a terminal in VS Code or the Codespace | **Open terminal** (Workspace tab) and the **Command center** |
+| desktop VS Code | **Open in VS Code**, or **Ctrl+Alt+Shift+V** (Mac `⌃⌥⇧V`), while your environment runs |
 | `.devcontainer/.env` / Codespaces secrets with your tokens | minted for you from `dt-tokens.yaml` when you press **Start environment** |
-| `checkX; echo "exit=$?"` by hand | **Test step**, **Run test**, **Run validation** ([04](write-and-test.md)) |
-| `deleteCluster && startCluster`, re-run `post-create.sh` | **Recreate container**, **Recreate from branch** ([05](recreate-environment.md)) |
-| `git commit`, `git push`, a PR on GitHub | **Commit**, **Create PR** ([06](commit-and-pr.md)) |
+| `checkX; echo "exit=$?"` by hand | **Run solution**, **Validate in running environment**, **Validate in a new container** |
+| `deleteCluster && startCluster`, re-run `post-create.sh` | **Recreate container** |
+| `git commit`, `git push`, a PR on GitHub | **Commit**, **Create PR** |
 | `installMkdocs`, port 8000 | **Preview** / **Split**, **Problems** |
 
 ---
@@ -35,7 +35,7 @@ The key files:
 
 ## Start a new training from the template
 
-On GitHub, start from this template (**Use this template → Create a new repository**) or clone Kubernetes 101 — in the editor, **Fork to my account** does the same ([01 — Open or Fork a Training](open-a-training.md)), then change `post-create.sh` to build *your* scenario. A typical Kubernetes lab with everything deployed automatically:
+On GitHub, start from this template (**Use this template → Create a new repository**) or clone Kubernetes 101 — in the editor, **Fork to my account** does the same, then change `post-create.sh` to build *your* scenario. A typical Kubernetes lab with everything deployed automatically:
 
 ```bash title=".devcontainer/post-create.sh"
 #!/bin/bash
@@ -62,8 +62,6 @@ Run it in a **Codespace**, or locally in **VS Code with Dev Containers**. Tips:
 - Use **k3d** — the default (`CLUSTER_ENGINE=k3d`), not Kind. Kind does not work in the Docker-in-Docker setup the platform uses to be fast and cheap.
 - Locally there is no app to mint tokens: put `DT_ENVIRONMENT`, `DT_OPERATOR_TOKEN` and `DT_INGEST_TOKEN` in `.devcontainer/.env` (gitignored). In a Codespace, use Codespaces secrets.
 - Rebuilding a k3d cluster takes seconds (`deleteCluster && startCluster`), so re-run `post-create.sh` often.
-
-
 
 ## Preview and build the docs with MkDocs
 
@@ -107,7 +105,7 @@ Then validate, in this order:
 Keep `installMkdocs` and `exposeMkdocs` **commented out** in `post-create.sh` / `post-start.sh` when the training goes live: learners use the app, and outside the app the published GitHub Pages site (it carries RUM).
 
 !!! note "Interactive blocks do not show in MkDocs"
-    `LAB_QUESTION`, `LAB_SOLUTION` and the rest are HTML comments: MkDocs hides them. The preview checks your prose, code, links and layout; the blocks are tested in the app (the editor's **Problems**, **Test step** and **Run validation**).
+    `LAB_QUESTION`, `LAB_SOLUTION` and the rest are HTML comments: MkDocs hides them. The preview checks your prose, code, links and layout; the blocks are tested in the app (the editor's **Problems**, **Run solution** and **Validate**).
 
 ## Test every check and every solution by hand
 
@@ -134,7 +132,7 @@ The cluster is cheap to rebuild — `deleteCluster && startCluster`, then re-run
 
 ## Branch, PR and the integration test from the command line
 
-`main` is protected. Work on a branch and open a PR (the editor's **Create PR** does the same, see [06 — Commit and Open a PR](commit-and-pr.md)) — the **integration test** runs `.devcontainer/test/integration.sh` on every PR:
+`main` is protected. Work on a branch and open a PR (the editor's **Create PR** does the same) — the **integration test** runs `.devcontainer/test/integration.sh` on every PR:
 
 ```bash title=".devcontainer/test/integration.sh"
 #!/bin/bash
@@ -147,9 +145,3 @@ assertRunningApp todoapp
 The assertions (`assertRunningPod`, `assertRunningApp`, `assertRunningHttp`, …) come from the framework's `test_functions.sh`. Assert what `post-create.sh` builds — not what the learner does in the steps; that is the training-test's job.
 
 Merging to `main` publishes GitHub Pages automatically (`.github/workflows/deploy-ghpages.yaml`); `deployGhdocs` does the same by hand.
-
-<!-- LAB_NO_SOLUTION: optional reference for working outside the app — nothing in the environment changes -->
-
-<div class="grid cards" markdown>
-- [Back to the flow: 00 — Getting Started :octicons-arrow-right-24:](00-getting-started.md)
-</div>

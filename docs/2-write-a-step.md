@@ -1,0 +1,54 @@
+# 2. Write a Step
+
+You write a training in the **Editor**, inside the app. You can also use VS Code or a Codespace: the repository is the same. See [Working outside the app](https://dynatrace-wwse.github.io/enablement-app-training-template/outside-the-app/).
+
+## Open a training in the editor
+
+1. Open **Editor** in the app's header. If there is no such entry, open the app at `/editor?enable=1`. The editor is off by default, and anyone in the tenant may turn it on.
+2. Press **Sign in to GitHub**. GitHub decides what you may change.
+3. Choose a training and create a branch. If you may not write to the repository, fork it. To start a **new** training, fork *How to Create Trainings* and change it.
+4. Press **Start environment**. You get the same lab a learner gets.
+
+![The editor: the steps on the left, Markdown and preview in the middle, Insert on the right](img/editor.png)
+
+Registered trainers can also press **Generate a training** and get a first draft written by AI. Read it and run it yourself before you teach it.
+
+## The parts of a step
+
+One page is one step. The order in `mkdocs.yaml` is the order of the steps. A good step has four parts:
+
+| Part | What you write |
+|---|---|
+| **Tell** | Why this matters, in a few sentences |
+| **Do** | One or two actions for the learner |
+| **Check** | A check or a question, so that they know it worked |
+| **Solve** | The recorded solution |
+
+Checks, questions and solutions are **blocks**: HTML comments in the page. The app turns them into buttons. Use the editor's **Insert** panel, so you do not have to remember the format. All fields are in [Interactive blocks](https://dynatrace-wwse.github.io/enablement-app-training-template/04-interactive-blocks/).
+
+## Build the lab
+
+| File | Runs | Use it to |
+|---|---|---|
+| `.devcontainer/post-create.sh` | Once, when the lab is built | Start the cluster and deploy the apps |
+| `.devcontainer/util/my_functions.sh` | In every shell | Keep your own functions for checks and solutions |
+
+This training's `post-create.sh` is short:
+
+```bash title=".devcontainer/post-create.sh"
+source .devcontainer/util/source_framework.sh
+
+setUpTerminal
+startK3dCluster
+installK9s
+deployTodoApp
+
+finalizePostCreation
+```
+
+Need Dynatrace in the cluster? Add the framework functions for it. The app creates the tokens in the learner's tenant, so nobody pastes one. See [Automate the environment](https://dynatrace-wwse.github.io/enablement-app-training-template/02-automation/).
+
+!!! tip "Deploy only what the lesson needs"
+    Every app you add makes each learner's lab slower to start and more expensive.
+
+<!-- LAB_NO_SOLUTION: reading step, nothing in the environment changes -->

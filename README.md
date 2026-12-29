@@ -12,33 +12,28 @@
 [![Commits](https://img.shields.io/github/commits-since/dynatrace-wwse/enablement-app-training-template/latest?color=ff69b4&include_prereleases)](https://github.com/dynatrace-wwse/enablement-app-training-template/graphs/commit-activity)
 ___
 
-**The one place to learn how to build interactive trainings for the Dynatrace Enablement app — and how they work underneath.**
+**Learn to build a hands-on Dynatrace training and to deliver it, by doing one.**
 
-📖 **Read it here: [dynatrace-wwse.github.io/enablement-app-training-template](https://dynatrace-wwse.github.io/enablement-app-training-template/)**
+Read it here: [dynatrace-wwse.github.io/enablement-app-training-template](https://dynatrace-wwse.github.io/enablement-app-training-template/)
 
-Content matters most. A training built the interactive way — like [Kubernetes 101](https://github.com/dynatrace-wwse/enablement-kubernetes-101) — gives every step a check against the learner's container or Grail, and a solution. That lets you see how far each learner got, lets environments be shut down and recreated at the step a learner left off, and lets the platform test the whole training end to end every night.
-
-## What the guide covers
-
-The guide follows the app's **training editor**: a trainer builds, tests and ships a training entirely inside the app — no VS Code, no Codespace.
-
-| | |
+| Step | You learn |
 |---|---|
-| **00 Getting Started** | install the app, turn on the Training Creator, connect GitHub, take Kubernetes 101 as a learner |
-| **01 Open or Fork a Training** | the entry selector: branches, Fork, Create branch, Import from URL |
-| **02 Start the Environment** | Start environment, the Workspace, Open terminal, the Provisioning Log |
-| **03 Command Center** | run commands, framework functions and DQL against your environment |
-| **04 Write and Test Steps** | Source / Preview / Split, Insert, Problems, Test step, Run test, Run validation |
-| **05 Recreate the Environment** | Recreate container (replay the solutions up to a step), Recreate from branch, Restart |
-| **06 Commit and Open a PR** | Commit, History, Create PR |
-| **07 Test as a Learner** | Preview for learners, then the merged training |
-| **Reference** | How It Works · Automate the Environment (`post-create.sh`, `my_functions.sh`, `dt-tokens.yaml`, `dynakube-config.yaml`) · Lesson Anatomy · Interactive Blocks · Example Lesson · Publish & Ship |
-| **Appendix** | optional: VS Code, Codespaces, local Dev Containers, MkDocs |
+| 1. Choose tenants and labs | One shared tenant or one per learner, personal labs or shared infrastructure |
+| 2. Write a step | The editor and the parts of a step |
+| 3. Check the work | Checks in the shell and in Grail, questions, solutions |
+| 4. Self-service | People learn alone |
+| 5. Run a workshop | Book, invite, start, end |
+| 6. Follow and help learners | Progress, raised hands, a learner's terminal |
+| 7. Test and publish | Validate, preview, pull request |
 
-## Use this template
+The lab is a small cluster with one demo app. It installs no Dynatrace components.
 
-1. In the app's **Editor**, open *How to Create Trainings* and choose **Fork to my account** (or, on GitHub, **Use this template → Create a new repository**, `enablement-<topic>`).
-2. Follow the guide in the editor; replace the example content with yours.
-3. Validate, open a pull request, take it as a learner and as a trainer, then bring it into `dynatrace-wwse`.
+The reference pages (`01-how-it-works`, `02-automation`, `03-lesson-anatomy`, `04-interactive-blocks`, `06-test-publish-ship`, `shared-infrastructure`, `outside-the-app`) are part of the site but not steps of the training.
+
+## Start your own training
+
+1. In the app's **Editor**, open *How to Create Trainings* and choose **Fork to my account**.
+2. Replace the steps and the lab with yours.
+3. Validate, open a pull request, and do it once as a learner and once as a trainer.
 
 Framework documentation: [dynatrace-wwse.github.io/codespaces-framework](https://dynatrace-wwse.github.io/codespaces-framework)

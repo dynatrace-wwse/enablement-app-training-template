@@ -114,7 +114,7 @@ deployMyApp(){
 | a `shell-verification` check | `checkOperatorReady` |
 | a `LAB_SOLUTION` | `restartTodoApp` |
 
-Write each step's **check** and **solution** as functions here, and the lesson Markdown stays short: the same logic is reused by the learner, the check, the solution and the nightly test. This template's `my_functions.sh` contains the Kubernetes 101 check helpers (`checkNodeReady`, `checkOperatorReady`, `checkDynakube`, `checkOneAgentInjected`, …) and a solution helper (`restartTodoApp`) to copy from.
+Write each step's **check** and **solution** as functions here, and the lesson Markdown stays short: the same logic is reused by the learner, the check, the solution and the nightly test. Copy the helpers in Kubernetes 101's [`my_functions.sh`](https://github.com/dynatrace-wwse/enablement-kubernetes-101/blob/main/.devcontainer/util/my_functions.sh) (`checkNodeReady`, `checkOperatorReady`, `checkDynakube`, …); this training's own has one check and one solution.
 
 **The check pattern** (from Kubernetes 101): a check probes **once** and answers immediately for a learner's click, but **waits** for the expected state first when automation sets `LAB_WAIT=1` — so the nightly test and resume never race a rollout:
 
@@ -241,44 +241,3 @@ ag_memory_limit: "2Gi"
 The authoritative list is the defaults file itself. Framework docs: [DynaKube configuration](https://dynatrace-wwse.github.io/codespaces-framework/dynatrace-integration/#dynakube-configuration-defaults-and-repo-override) · [keys reference](https://dynatrace-wwse.github.io/codespaces-framework/functions/#dynakube-configuration).
 
 **Why the name matters.** The DynaKube name, and the Kubernetes cluster name Dynatrace sees, is `<repo without "enablement-">-<session id>`, where the session id is `DT_HOSTGROUP` (`<user>-<yyyymmdd>`, set by Orbital per learner). The repo part is shortened to fit the operator's name limit; the session id **always survives whole at the end**. That is what makes `filter endsWith(k8s.cluster.name, "{{DT_SESSION_ID}}")` isolate one learner's telemetry in a shared tenant — see [Template variables](04-interactive-blocks.md#template-variables-one-query-every-learner-isolated).
-
----
-
-## Check it
-
-<!-- LAB_QUESTION
-type: shell-verification
-question: "Verify the todoapp deployed by post-create.sh is Running"
-buttonText: "Check todoapp"
-command: "checkTodoAppRunning"
-expect:
-  operator: exit-zero
-hint: "post-create.sh deploys it with deployTodoApp. Run `kubectl get pods -n todoapp` in the terminal to see its state."
-explanation: "todoapp is Running — deployed by post-create.sh with no learner action."
--->
-
-<!-- LAB_QUESTION
-type: multiple-choice
-question: "Your training needs an extra token, DT_API_TOKEN, besides the defaults. What goes in your repo's .devcontainer/yaml/dt-tokens.yaml?"
-options:
-  - "The operator and ingest tokens copied from the framework default, plus the new DT_API_TOKEN entry"
-  - "Only the new DT_API_TOKEN entry — it is merged with the framework default"
-  - "Nothing — export DT_API_TOKEN in post-create.sh"
-  - "The token value itself, so the app can inject it"
-correct: 0
-explanation: "A repo dt-tokens.yaml replaces the default rather than merging with it, so it must list every token the training needs. It holds names and scopes only — the app mints the values."
--->
-
-<!-- LAB_SOLUTION
-reveal: |
-  `post-create.sh` deploys the TODO app with `deployTodoApp`. If it is not running,
-  deploy it again — the "Run solution" button does exactly that.
-commands:
-  - deployTodoApp
-verify:
-  - kubectl get pods -n todoapp --no-headers 2>/dev/null | grep -q Running
--->
-
-<div class="grid cards" markdown>
-- [Lesson Anatomy :octicons-arrow-right-24:](03-lesson-anatomy.md)
-</div>
