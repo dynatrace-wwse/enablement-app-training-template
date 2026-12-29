@@ -8,18 +8,18 @@ From a merged pull request to a training the dynatrace-wwse nightly pipeline kee
 
 `main` is protected: every change reaches it through a pull request. On the pull request the repository's **integration test** runs `.devcontainer/test/integration.sh` — it builds the environment and asserts what `post-create.sh` must have built (`assertRunningPod`, `assertRunningApp`, … from the framework's `test_functions.sh`; see the [appendix](outside-the-app.md#branch-pr-and-the-integration-test-from-the-command-line)). Merging to `main` publishes the GitHub Pages site automatically (`.github/workflows/deploy-ghpages.yaml`).
 
-A training that is not in the app yet is brought in with **Import Lab** — `owner/repo`, the GitHub URL or the GitHub Pages URL; the app reads `main`. (Private repos import through the catalog's content service; a hand import of a private repo needs a GitHub token.)
+A training that is not in the app yet is brought in with **Import lab** — `owner/repo`, the GitHub URL or the GitHub Pages URL; the app reads `main`. (Private repos import through the catalog's content service; a hand import of a private repo needs a GitHub token.)
 
 ## After every publish: refresh the app and verify
 
 **After publishing, open the Enablement App workspace, refresh the application, and verify that the documentation reflects the latest changes.** A merge to `main` updates GitHub Pages, but a training that is already in the app keeps the content it was imported with until it is refreshed. The app imports the raw Markdown at a commit, not the Pages site.
 
 1. Open the **Dynatrace Enablement** app in your tenant and go to **Administration** (the gear icon in the header).
-2. Refresh the training:
+2. Refresh the training. For one training, press **Update** in its row. Or:
     - **Delivered by the catalog** (a dynatrace-wwse repo in `repos.yaml`): press **Refresh content**. It re-imports every training whose commit changed and skips the rest. Orbital sees a new commit within about a minute of the merge; if the summary says your repo was skipped as unchanged, wait a minute and press it again.
     - **Imported by hand**: under **Import your own lab**, enter the same repository URL and press **Import lab**. The existing training is updated in place. If `main` has not moved since the last import, the import is skipped as unchanged.
     - **Force re-import** re-imports every catalog training, changed or not. Use it only if a refresh did not pick up a change you can see on `main`.
-3. Open the training from the **Catalog** and go to the step you changed.
+3. Open the training from **Trainings** and go to the step you changed.
 4. Confirm that the step shows the new content: the text, the checks, the solution and, on the last page, the assessment. If it still shows the old version, check that the merge landed on `main`, then refresh again.
 
 Also check that the **deploy mkdocs to github pages** workflow run for the merge is green and that the published site shows the change. That site is what learners see outside the app.
@@ -35,6 +35,8 @@ When it is solid, bring the repo into the **dynatrace-wwse** organization and as
 Then decide how customers get it: **self-service**, a **workshop series**, or both.
 
 ## Before you ask for review
+
+In the editor, **Insert → Checklist** adds a review item to a page. Learners never see it. An open *Human review* or *Before submit* item blocks **Create PR**.
 
 - [ ] Every step has a check (shell, DQL or quiz)
 - [ ] Every step that changes the environment has a `LAB_SOLUTION` whose `verify` proves it; every other step has `LAB_NO_SOLUTION`

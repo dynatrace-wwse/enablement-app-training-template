@@ -12,12 +12,17 @@ Open **Workshops** and press **+ New workshop**.
 |---|---|
 | **Training** | One workshop teaches one training |
 | **Date, time, time zone** | Learners see their own local time |
-| **Max seats** | Set a number. Orbital plans the machines from it. With 0 (unlimited) it plans only for the people on the roster |
+| **Max seats** | Set a number. With 0 (unlimited), machines are planned only for the people on the roster |
 | **Roster** | Optional, one email per line. These people see the workshop on their home page |
 | **Co-trainers** | Up to 5 trainers in all, with the same rights in the class |
 | **Learner environments** | The tenant choice from step 1 |
 
-Orbital starts the machines 45 minutes before the class. For more than 20 people, or a training that takes long to build, set 2 to 3 hours.
+## Plan for the size of the class
+
+- **Machines.** Orbital plans them from **Max seats** plus the trainers, not from who comes. One machine holds 5 labs of most trainings, and 15 of a light one such as Kubernetes 101. **Infrastructure** shows the plan.
+- **Start time.** Machines start 45 minutes before the class. For more than 20 people, or a lab that takes long to build, set 2 to 3 hours. A shared machine starts 24 hours before.
+- **Created tenants.** There is a daily limit, shared by all trainers. Book early: the form shows if your class fits, or the next dates that do.
+- **One tenant for the class.** Put every email in the roster. Only a few more people can join later.
 
 ## Invite
 

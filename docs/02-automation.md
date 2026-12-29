@@ -65,7 +65,7 @@ All of these are loaded into every shell. Full list: [Functions Reference](https
 | `startK3dCluster` · `startCluster` · `stopCluster` · `deleteCluster` | cluster lifecycle; `*Cluster` follows `CLUSTER_ENGINE` (`k3d` default, `kind` alternative) |
 | `installK9s` | installs k9s |
 | `dynatraceDeployOperator` | installs the Dynatrace Operator (Helm) and its token secret |
-| `deployDynatrace [mode]` | generates the DynaKube from the [config](#the-dynakube-defaults-and-your-override) and applies it; waits for the ActiveGate. No mode = the configured `mode:` (**`apponly`**) — from the framework release after 1.11.1; 1.11.1 and earlier default to `cloudnative`, so pass the mode or use `deployApplicationMonitoring` |
+| `deployDynatrace [mode]` | generates the DynaKube from the [config](#the-dynakube-defaults-and-your-override) and applies it; waits for the ActiveGate. No mode = the configured `mode:` (**`apponly`**) |
 | `deployApplicationMonitoring` | `deployDynatrace apponly` — code injection via CSI, plus log module |
 | `deployCloudNative` | `deployDynatrace cloudnative` — **does not work on k3d or on Orbital** (the OneAgent DaemonSet needs a real host); Kind outside Orbital only |
 | `generateDynakube` | only writes `.devcontainer/yaml/gen/dynakube.yaml` (for a step where the learner applies it) |
@@ -137,7 +137,7 @@ Framework docs: [Custom functions (`my_functions.sh`)](https://dynatrace-wwse.gi
 
 ## Tokens: `dt-tokens.yaml`
 
-In the app, **nobody pastes a token.** Before the container starts, the app mints the training's tokens **in the learner's own tenant** — scoped, named per learner, and valid for 4 hours — and Orbital writes each one into `.devcontainer/.env` under the variable name you chose. `post-create.sh` and your functions simply read `$DT_OPERATOR_TOKEN`, `$DT_INGEST_TOKEN`, or whatever you declared.
+In the app, **nobody pastes a token.** Before the container starts, the app mints the training's tokens **in the learner's own tenant** — scoped, named per learner, and valid for as long as the lab can run — and Orbital writes each one into `.devcontainer/.env` under the variable name you chose. `post-create.sh` and your functions simply read `$DT_OPERATOR_TOKEN`, `$DT_INGEST_TOKEN`, or whatever you declared.
 
 **Where the list comes from:**
 
@@ -210,6 +210,12 @@ DT_INGEST_TOKEN=dt0c01.YYYY...
 ```
 
 Framework docs: [Secrets & environment](https://dynatrace-wwse.github.io/codespaces-framework/instantiation-types/#secrets-environment)
+
+---
+
+## Training variables: values a person sets
+
+Some trainings need a value that nobody can mint, such as a room password or the address of a workshop service. Declare it in the same `dt-tokens.yaml`, under `variables:`. A person then sets the value, for all deliveries or for one workshop. Never write such a value into the repository. Fields and rules: [Training variables](https://dynatrace-wwse.github.io/codespaces-framework/dynatrace-integration/#training-variables-values-a-person-assigns-never-minted).
 
 ---
 

@@ -6,7 +6,7 @@ Three pieces work together: **your repo** (the content and the automation), the 
 
 ## 1. Import — the app reads your repo, not a website
 
-When a training is imported (**Import Lab**, or automatically for the dynatrace-wwse catalog), the app reads the **raw Markdown from the GitHub repo** — not the rendered GitHub Pages site:
+When a training is imported (**Import lab**, or automatically for the dynatrace-wwse catalog), the app reads the **raw Markdown from the GitHub repo** — not the rendered GitHub Pages site:
 
 | It reads | For |
 |---|---|
@@ -25,7 +25,7 @@ GitHub Pages is still worth publishing — it is the readable, RUM-tracked site 
 
 When a learner clicks **Start** on a hands-on training:
 
-1. **The app mints tokens in the learner's tenant.** It asks Orbital which tokens this training needs — read from the repo's [`.devcontainer/yaml/dt-tokens.yaml`](02-automation.md#tokens-dt-tokensyaml), falling back to the framework default — and mints exactly those, scoped and valid for 4 hours. Nobody pastes a token.
+1. **The app mints tokens in the learner's tenant.** It asks Orbital which tokens this training needs — read from the repo's [`.devcontainer/yaml/dt-tokens.yaml`](02-automation.md#tokens-dt-tokensyaml), falling back to the framework default — and mints exactly those, scoped and valid for as long as the lab can run. Nobody pastes a token.
 2. **Orbital starts a container** from the framework image (`shinojosa/dt-enablement`) under **Sysbox**, so Docker and a k3d cluster run inside it unprivileged.
 3. **Orbital writes `.devcontainer/.env`** before anything runs:
 
@@ -73,7 +73,7 @@ A training whose solutions are complete is therefore **tested end to end every n
 The same training, unchanged, is delivered two ways:
 
 - **Self-service** — any learner in any tenant with the app opens it from the catalog.
-- **Workshop** — a trainer creates a workshop: a roster (one email per line) or a **join code**, two gates (**Open room** unlocks chat and the board; **Start** unlocks environments and steps), a **live board** with each learner's progress, **chat, raise-hand** and direct messages, and the **Workshop Pad** (welcome notes, solutions, Q&A — exportable when the workshop ends). Learners join **across tenants**; the trainer team can have up to 5 trainers.
+- **Workshop** — a trainer creates a workshop: a roster (one email per line) or a **join code**, two gates (**Open Classroom** unlocks the welcome text and chat; **Start workshop** unlocks the steps and builds missing labs), a **live board** with each learner's progress, **chat, raise-hand** and direct messages, and the **Virtual Classroom** (welcome text, Q&A and chat). Learners join **across tenants**; the trainer team can have up to 5 trainers.
 
 ## Codespaces vs. Orbital — same container, different host
 

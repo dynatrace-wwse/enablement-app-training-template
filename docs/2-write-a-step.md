@@ -4,7 +4,7 @@ You write a training in the **Editor**, inside the app. You can also use VS Code
 
 ## Open a training in the editor
 
-1. Open **Editor** in the app's header. If there is no such entry, open the app at `/editor?enable=1`. The editor is off by default, and anyone in the tenant may turn it on.
+1. Open **Editor** in the app's header. If there is no such entry, the editor is off: see *Switch the editor on or off*, below.
 2. Press **Sign in to GitHub**. GitHub decides what you may change.
 3. Choose a training and create a branch. If you may not write to the repository, fork it. To start a **new** training, fork *How to Create Trainings* and change it.
 4. Press **Start environment**. You get the same lab a learner gets.
@@ -12,6 +12,31 @@ You write a training in the **Editor**, inside the app. You can also use VS Code
 ![The editor: the steps on the left, Markdown and preview in the middle, Insert on the right](img/editor.png)
 
 Registered trainers can also press **Generate a training** and get a first draft written by AI. Read it and run it yourself before you teach it.
+
+!!! tip "Pro tip: connect your own VS Code"
+    Press **Ctrl+Alt+Shift+V** (Mac: **Control+Option+Shift+V**) to open your running lab in VS Code on your computer. It works in a self-service lab, in a workshop lab and in the editor, for learners too. Click into the app first. You need the *Remote - Tunnels* extension and a GitHub account, and the lab must be ready. It does not work in a Codespace. The button **Open in VS Code** does the same.
+
+## Switch the editor on or off
+
+The editor is off by default. The switch is per tenant: it changes the editor for **everyone** in that tenant, and in no other tenant.
+
+| | On | Off |
+|---|---|---|
+| **By address**, anyone in the tenant | Open the app at `/editor?enable=1` | Open the app at `/editor?enable=0` |
+| **In Administration**, administrators | Switch on **Training Creator** | Switch off **Training Creator** |
+
+When it is off, the **Editor** entry disappears from the header. Learners can still take trainings.
+
+## Make the copy your own
+
+Do this before the first learner starts:
+
+1. **Rename the repository** on GitHub. Its name identifies the training: progress and workshops are tied to it, so do not rename it later.
+2. In the editor, open **Training details**. Set the name, description, difficulty and duration. Learners see them in the catalog.
+3. Replace the steps and the lab with yours.
+
+!!! warning "Your edits are only in this browser until you commit"
+    Press **Commit** often. Another browser or computer does not see uncommitted work.
 
 ## The parts of a step
 
@@ -46,7 +71,11 @@ deployTodoApp
 finalizePostCreation
 ```
 
+Does your app have a web page? End its function with `registerApp`. The learner then gets a button that opens it, so never write a web address in a step.
+
 Need Dynatrace in the cluster? Add the framework functions for it. The app creates the tokens in the learner's tenant, so nobody pastes one. See [Automate the environment](https://dynatrace-wwse.github.io/enablement-app-training-template/02-automation/).
+
+Try every command in the editor's **Command center** before you put it in a step. It runs there as it will run for the learner.
 
 !!! tip "Deploy only what the lesson needs"
     Every app you add makes each learner's lab slower to start and more expensive.
